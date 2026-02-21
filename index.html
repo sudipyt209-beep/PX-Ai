@@ -1,1 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PX AI | Secure Login</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', sans-serif; background: #000; overflow: hidden; }
 
+        /* Khatarnak Background with Red, Orange, Blue */
+        .bg-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: #000;
+        }
+        .blob {
+            position: absolute; width: 300px; height: 300px; border-radius: 50%; filter: blur(80px); opacity: 0.6;
+        }
+        .red { background: #ff0000; top: -50px; left: -50px; }
+        .orange { background: #ff8c00; bottom: -50px; right: -50px; }
+        .blue { background: #0000ff; top: 40%; left: 50%; transform: translate(-50%, -50%); }
+
+        /* Login Container (Glassmorphism) */
+        #login-screen {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; backdrop-filter: blur(10px);
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px; border-radius: 30px; width: 85%; max-width: 350px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .login-card img { width: 60px; margin-bottom: 15px; }
+        .login-card h2 { margin: 0 0 25px; letter-spacing: 3px; font-weight: 300; }
+
+        .input-group { margin-bottom: 20px; }
+        input {
+            width: 100%; padding: 12px 0; background: transparent; border: none;
+            border-bottom: 1px solid #555; color: white; outline: none; text-align: center; font-size: 16px;
+        }
+        input:focus { border-bottom-color: #fff; }
+
+        /* Buttons */
+        .main-btn {
+            width: 100%; padding: 12px; border-radius: 30px; border: none;
+            background: #fff; color: #000; font-weight: bold; margin-top: 10px; cursor: pointer;
+        }
+        .social-btn {
+            width: 100%; padding: 10px; border-radius: 30px; border: 1px solid #444;
+            background: rgba(255,255,255,0.05); color: white; display: flex;
+            align-items: center; justify-content: center; gap: 10px; margin-top: 15px; font-size: 14px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow">
+        <div class="blob red"></div>
+        <div class="blob orange"></div>
+        <div class="blob blue"></div>
+    </div>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <img src="https://i.ibb.co/vzB7CqY/PX-Logo.png" alt="PX Logo">
+            <h2>PX AI</h2>
+            
+            <div class="input-group">
+                <input type="text" placeholder="Email or Phone Number">
+            </div>
+            <div class="input-group">
+                <input type="password" id="pass" placeholder="Password">
+            </div>
+
+            <button class="main-btn" onclick="checkLogin()">LOGIN</button>
+
+            <div style="margin: 20px 0; color: #666; font-size: 12px;">OR</div>
+
+            <button class="social-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" style="width:15px; filter: invert(1);"> Sign in with Apple
+            </button>
+            <button class="social-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_\"G\"_Logo.svg" style="width:15px;"> Sign in with Google
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const p = document.getElementById('pass').value;
+            // Password yahan badal sakte ho
+            if(p === "Sudip123") {
+                alert("Login Successful! Ab Chat Page khulega.");
+                // Yahan aap apne main chat page ka link daal sakte ho
+            } else {
+                alert("Wrong Password!");
+            }
+        }
+    </script>
+</body>
+</html>
